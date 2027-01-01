@@ -1,5 +1,38 @@
 # Isabelle Formalization of Greedy Algorithms for Cardinality-Constrained Submodular Maximization
 
+## Published AFP development
+
+Feier Lyu is the sole author of *Greedy Algorithms for Cardinality-Constrained Submodular Maximization*, published in the *Archive of Formal Proofs* (AFP) on May 26, 2026.
+
+[Official AFP publication](https://isa-afp.org/entries/Submodular_Greedy.html) · [DBLP record](https://dblp.org/rec/journals/afp/Lyu26)
+
+The published `Submodular_Greedy` session formalizes the classical deterministic greedy approximation guarantee and a verified stateful lazy greedy variant. The broader repository also contains research extensions outside that AFP session, including stochastic greedy, oracle-cost and complexity analyses, coverage examples, and experimental infrastructure.
+
+## Citation
+
+If you use the published development, please cite the AFP entry using its official BibTeX. If you use repository-specific extensions, please identify the relevant theories or files and the repository commit or release you used.
+
+```bibtex
+@article{Submodular_Greedy-AFP,
+  author  = {Feier Lyu},
+  title   = {Greedy Algorithms for Cardinality-Constrained Submodular Maximization},
+  journal = {Archive of Formal Proofs},
+  month   = {May},
+  year    = {2026},
+  note    = {\url{https://isa-afp.org/entries/Submodular_Greedy.html},
+             Formal proof development},
+  ISSN    = {2150-914x},
+}
+```
+
+Machine-readable citation metadata is available in [CITATION.cff](CITATION.cff).
+
+## Attribution and AI Dataset Use
+
+Please retain source provenance where practicable when reusing the formalization in research, proof tools, training datasets, or evaluation benchmarks. See [ATTRIBUTION.md](ATTRIBUTION.md) for the requested provenance details and how to credit repository-specific extensions.
+
+## Repository overview
+
 This repository develops a modular Isabelle/HOL formalization of approximation guarantees, executable layers, and oracle-cost accounting for greedy-style algorithms under a cardinality constraint, with a current focus on three main lines:
 
 - the classical deterministic greedy algorithm,
@@ -412,9 +445,8 @@ This order follows the project’s actual layering from foundational locale mate
 
 ## Intended near-term use
 
-The current repository is already suitable as the basis for:
+The broader repository provides a basis for further work on the research extensions, including:
 
-- AFP-style cleanup and submission preparation,
 - a conference-oriented writeup built on the same formal core,
 - further strengthening of lightweight experiments and presentation layers.
 
