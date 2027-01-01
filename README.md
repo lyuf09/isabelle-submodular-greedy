@@ -8,6 +8,11 @@ Feier Lyu is the sole author of *Greedy Algorithms for Cardinality-Constrained S
 
 The published `Submodular_Greedy` session formalizes the classical deterministic greedy approximation guarantee and a verified stateful lazy greedy variant. The broader repository also contains research extensions outside that AFP session, including stochastic greedy, oracle-cost and complexity analyses, coverage examples, and experimental infrastructure.
 
+- [AFP Quick Start](docs/QUICKSTART.md) for installation, imports, and locale interpretation.
+- [Theorem index](docs/THEOREM_INDEX.md), [machine-readable index](docs/theorem-index.json), and [theory map](docs/THEORY_MAP.md).
+- [Independent maximum-coverage client](examples/downstream-client/README.md) built against the official AFP archive.
+- [Citation](#citation) and [attribution](#attribution-and-ai-dataset-use).
+
 ## Citation
 
 If you use the published development, please cite the AFP entry using its official BibTeX. If you use repository-specific extensions, please identify the relevant theories or files and the repository commit or release you used.
@@ -404,15 +409,13 @@ The present repository does not yet claim that the executable trace object and t
 
 ## Build
 
-The repository is intended to be built as an Isabelle session.
-
-A standard build command is:
+Build the standalone research session from the repository root.
 
 ```text
-isabelle build -D .
+isabelle build -d . Submodular_Greedy_Experiments
 ```
 
-If you prefer to build the main session explicitly, use the session name declared in the project `ROOT` file.
+Use the [AFP Quick Start](docs/QUICKSTART.md) to build the published `Submodular_Greedy` session or the independent client.
 
 ---
 
