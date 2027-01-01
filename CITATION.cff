@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the article below when using the published AFP development.
+  For repository-specific extensions, please also identify the material used
+  and the repository commit or release.
+title: Isabelle Formalization of Greedy Algorithms for Cardinality-Constrained Submodular Maximization
+type: software
+authors:
+  - given-names: Feier
+    family-names: Lyu
+    orcid: https://orcid.org/0009-0000-5670-8831
+repository-code: https://github.com/lyuf09/isabelle-submodular-greedy
+preferred-citation:
+  type: article
+  authors:
+    - given-names: Feier
+      family-names: Lyu
+      orcid: https://orcid.org/0009-0000-5670-8831
+  title: Greedy Algorithms for Cardinality-Constrained Submodular Maximization
+  journal: Archive of Formal Proofs
+  year: 2026
+  month: 5
+  issn: 2150-914x
+  url: https://isa-afp.org/entries/Submodular_Greedy.html
