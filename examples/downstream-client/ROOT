@@ -1,0 +1,3 @@
+session Submodular_Greedy_Maximum_Coverage_Client = Submodular_Greedy +
+  theories
+    Maximum_Coverage_Client

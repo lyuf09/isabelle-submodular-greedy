@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0.0",
+  "publication": {
+    "title": "Greedy Algorithms for Cardinality-Constrained Submodular Maximization",
+    "authors": [
+      {
+        "name": "Feier Lyu",
+        "orcid": "https://orcid.org/0009-0000-5670-8831"
+      }
+    ],
+    "journal": "Archive of Formal Proofs",
+    "date": "2026-05-26",
+    "issn": "2150-914x",
+    "afp_entry_url": "https://isa-afp.org/entries/Submodular_Greedy.html",
+    "dblp_url": "https://dblp.org/rec/journals/afp/Lyu26"
+  },
+  "source": {
+    "repository_url": "https://github.com/lyuf09/isabelle-submodular-greedy",
+    "verified_afp_archive_url": "https://isa-afp.org/release/afp-Submodular_Greedy-2026-06-29.tar.gz",
+    "afp_archive_date": "2026-06-29",
+    "afp_archive_sha256": "b6d98df907cab8745655126823a5e03c1595666f06712a351dffd454d6e67e55",
+    "verified_isabelle_version": "Isabelle2025-2",
+    "session": "Submodular_Greedy",
+    "public_imports": [
+      "Submodular_Greedy.Greedy_Submodular_Approx",
+      "Submodular_Greedy.Lazy_Greedy_Stateful_Approx"
+    ],
+    "formal_proposition_format": "Isabelle2025-2 pretty-print of Thm.full_prop_of, with markup removed and whitespace collapsed"
+  },
+  "publication_scope": {
+    "included": "Selected theorems from the published AFP Submodular_Greedy session",
+    "excluded": [
+      "Standalone repository extensions",
+      "Independent downstream client"
+    ]
+  },
+  "categories": [
+    {
+      "id": "foundations",
+      "name": "Foundations and optimum"
+    },
+    {
+      "id": "construction",
+      "name": "Classical construction and feasibility"
+    },
+    {
+      "id": "classical-approximation",
+      "name": "Classical approximation"
+    },
+    {
+      "id": "step-specification",
+      "name": "Greedy step specification"
+    },
+    {
+      "id": "lazy-selection",
+      "name": "Lazy oracle, state invariant, and selection"
+    },
+    {
+      "id": "lazy-approximation",
+      "name": "Stateful lazy feasibility and approximation"
+    }
+  ],
+  "locales": {
+    "Submodular_Func": {
+      "theory": "Submodular_Base",
+      "assumptions": [
+        "V is finite.",
+        "f is real-valued and f(∅) = 0.",
+        "For S ⊆ T ⊆ V, f(S) ≤ f(T).",
+        "For S,T ⊆ V, f(S ∪ T) + f(S ∩ T) ≤ f(S) + f(T)."
+      ]
+    },
+    "Cardinality_Constraint": {
+      "theory": "Submodular_Base",
+      "extends": "Submodular_Func",
+      "assumptions": [
+        "k is a natural number with k ≤ card V."
+      ]
+    },
+    "Greedy_Setup": {
+      "theory": "Greedy_Submodular_Construct",
+      "extends": "Cardinality_Constraint",
+      "assumptions": [
+        "For any S and finite nonempty A, argmax_gain(S,A) belongs to A.",
+        "For every y ∈ A, gain(S,y) ≤ gain(S,argmax_gain(S,A)) under the same conditions."
+      ]
+    },
+    "Greedy_Step_Oracle": {
+      "theory": "Greedy_Step_Spec",
+      "extends": "Greedy_Setup",
+      "assumptions": [],
+      "parameter_mapping": {
+        "argmax_gain": "select"
+      }
+    }
+  },
+  "theorems": [
+    {
+      "qualified_name": "Submodular_Base.Submodular_Func.f_nonneg",
+      "theorem": "f_nonneg",
+      "theory": "Submodular_Base",
+      "locale": "Submodular_Func",
+      "category": "foundations",
+      "keywords": [
+        "normalized objective",
+        "monotonicity",
+        "non-negativity"
+      ],
+      "assumptions": [
+        "S ⊆ V."
+      ],
+      "conclusion": "f(S) ≥ 0.",
+      "typical_use": "Use when a bound needs a nonnegative objective.",
+      "formal_proposition": "\\<lbrakk>Submodular_Func ?V ?f; ?S \\<subseteq> ?V\\<rbrakk> \\<Longrightarrow> 0 \\<le> ?f ?S",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Submodular_Base.html"
+    },
+    {
+      "qualified_name": "Submodular_Base.Submodular_Func.gain_nonneg",
+      "theorem": "gain_nonneg",
+      "theory": "Submodular_Base",
+      "locale": "Submodular_Func",
+      "category": "foundations",
+      "keywords": [
+        "marginal gain",
+        "monotonicity",
+        "new element"
+      ],
+      "assumptions": [
+        "S ⊆ V and x ∈ V − S."
+      ],
+      "conclusion": "gain(S,x) ≥ 0.",
+      "typical_use": "Show that a feasible insertion cannot reduce the objective.",
+      "formal_proposition": "\\<lbrakk>Submodular_Func ?V ?f; ?S \\<subseteq> ?V; ?x \\<in> ?V - ?S\\<rbrakk> \\<Longrightarrow> 0 \\<le> Submodular_Func.gain ?f ?S ?x",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Submodular_Base.html"
+    },
+    {
+      "qualified_name": "Submodular_Base.Submodular_Func.gain_decreasing",
+      "theorem": "gain_decreasing",
+      "theory": "Submodular_Base",
+      "locale": "Submodular_Func",
+      "category": "foundations",
+      "keywords": [
+        "diminishing returns",
+        "submodularity",
+        "marginal gain"
+      ],
+      "assumptions": [
+        "S ⊆ T ⊆ V and x ∈ V − T."
+      ],
+      "conclusion": "gain(T,x) ≤ gain(S,x).",
+      "typical_use": "Reuse an earlier gain as an upper bound after enlarging the selected set.",
+      "formal_proposition": "\\<lbrakk>Submodular_Func ?V ?f; ?S \\<subseteq> ?T; ?T \\<subseteq> ?V; ?x \\<in> ?V; ?x \\<notin> ?T\\<rbrakk> \\<Longrightarrow> Submodular_Func.gain ?f ?T ?x \\<le> Submodular_Func.gain ?f ?S ?x",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Submodular_Base.html"
+    },
+    {
+      "qualified_name": "Submodular_Base.Cardinality_Constraint.exists_opt_set",
+      "theorem": "exists_opt_set",
+      "theory": "Submodular_Base",
+      "locale": "Cardinality_Constraint",
+      "category": "foundations",
+      "keywords": [
+        "feasibility",
+        "attained optimum",
+        "at-most-k"
+      ],
+      "assumptions": [],
+      "conclusion": "There exists X ⊆ V with card X ≤ k and f(X) = OPT_k.",
+      "typical_use": "Choose an optimal feasible witness for comparison.",
+      "formal_proposition": "Cardinality_Constraint ?V ?f ?k \\<Longrightarrow> \\<exists>X. Cardinality_Constraint.feasible ?V ?k X \\<and> ?f X = Cardinality_Constraint.OPT_k ?V ?f ?k",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Submodular_Base.html"
+    },
+    {
+      "qualified_name": "Submodular_Base.Cardinality_Constraint.OPT_k_upper_bound",
+      "theorem": "OPT_k_upper_bound",
+      "theory": "Submodular_Base",
+      "locale": "Cardinality_Constraint",
+      "category": "foundations",
+      "keywords": [
+        "optimal value",
+        "feasible set",
+        "upper bound"
+      ],
+      "assumptions": [
+        "S is feasible, meaning S ⊆ V and card S ≤ k."
+      ],
+      "conclusion": "f(S) ≤ OPT_k.",
+      "typical_use": "Bound any feasible solution by the optimum.",
+      "formal_proposition": "\\<lbrakk>Cardinality_Constraint ?V ?f ?k; Cardinality_Constraint.feasible ?V ?k ?S\\<rbrakk> \\<Longrightarrow> ?f ?S \\<le> Cardinality_Constraint.OPT_k ?V ?f ?k",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Submodular_Base.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Construct.Submodular_Func.argmax_gain_some_mem",
+      "theorem": "argmax_gain_some_mem",
+      "theory": "Greedy_Submodular_Construct",
+      "locale": "Submodular_Func",
+      "category": "construction",
+      "keywords": [
+        "Hilbert choice",
+        "argmax",
+        "candidate membership"
+      ],
+      "assumptions": [
+        "A is finite and nonempty."
+      ],
+      "conclusion": "argmax_gain_some(S,A) ∈ A.",
+      "typical_use": "Discharge the selector membership obligation.",
+      "formal_proposition": "\\<lbrakk>Submodular_Func ?V ?f; finite ?A; ?A \\<noteq> {}\\<rbrakk> \\<Longrightarrow> Submodular_Func.argmax_gain_some ?f ?S ?A \\<in> ?A",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Construct.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Construct.Submodular_Func.argmax_gain_some_max",
+      "theorem": "argmax_gain_some_max",
+      "theory": "Greedy_Submodular_Construct",
+      "locale": "Submodular_Func",
+      "category": "construction",
+      "keywords": [
+        "Hilbert choice",
+        "argmax",
+        "marginal gain"
+      ],
+      "assumptions": [
+        "A is finite and nonempty, and y ∈ A."
+      ],
+      "conclusion": "gain(S,y) ≤ gain(S,argmax_gain_some(S,A)).",
+      "typical_use": "Discharge the selector maximality obligation for each candidate.",
+      "formal_proposition": "\\<lbrakk>Submodular_Func ?V ?f; finite ?A; ?A \\<noteq> {}; ?y \\<in> ?A\\<rbrakk> \\<Longrightarrow> Submodular_Func.gain ?f ?S ?y \\<le> Submodular_Func.gain ?f ?S (Submodular_Func.argmax_gain_some ?f ?S ?A)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Construct.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Construct.Greedy_Setup.greedy_subset_V",
+      "theorem": "greedy_subset_V",
+      "theory": "Greedy_Submodular_Construct",
+      "locale": "Greedy_Setup",
+      "category": "construction",
+      "keywords": [
+        "greedy sequence",
+        "ground set",
+        "invariant"
+      ],
+      "assumptions": [],
+      "conclusion": "The greedy set Gᵢ is contained in V.",
+      "typical_use": "Maintain the ground-set invariant along the run.",
+      "formal_proposition": "Greedy_Setup ?V ?f ?k ?argmax_gain \\<Longrightarrow> Greedy_Setup.greedy_set ?V ?argmax_gain ?i \\<subseteq> ?V",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Construct.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Construct.Greedy_Setup.greedy_increment_nonempty",
+      "theorem": "greedy_increment_nonempty",
+      "theory": "Greedy_Submodular_Construct",
+      "locale": "Greedy_Setup",
+      "category": "construction",
+      "keywords": [
+        "remainder",
+        "greedy step",
+        "insertion"
+      ],
+      "assumptions": [
+        "The remainder V − Gᵢ is nonempty."
+      ],
+      "conclusion": "Gᵢ₊₁ inserts argmax_gain(Gᵢ,V − Gᵢ) into Gᵢ.",
+      "typical_use": "Unfold one step when a candidate remains.",
+      "formal_proposition": "\\<lbrakk>Greedy_Setup ?V ?f ?k ?argmax_gain; ?V - Greedy_Setup.greedy_set ?V ?argmax_gain ?i \\<noteq> {}\\<rbrakk> \\<Longrightarrow> Greedy_Setup.greedy_set ?V ?argmax_gain (Suc ?i) = insert (?argmax_gain (Greedy_Setup.greedy_set ?V ?argmax_gain ?i) (?V - Greedy_Setup.greedy_set ?V ?argmax_gain ?i)) (Greedy_Setup.greedy_set ?V ?argmax_gain ?i)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Construct.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Approx.Greedy_Setup.greedy_feasible",
+      "theorem": "greedy_feasible",
+      "theory": "Greedy_Submodular_Approx",
+      "locale": "Greedy_Setup",
+      "category": "construction",
+      "keywords": [
+        "cardinality bound",
+        "feasibility",
+        "greedy sequence"
+      ],
+      "assumptions": [
+        "i ≤ k."
+      ],
+      "conclusion": "Gᵢ ⊆ V and card Gᵢ ≤ k.",
+      "typical_use": "Compare the run at any step through k to a feasible optimum.",
+      "formal_proposition": "\\<lbrakk>Greedy_Setup ?V ?f ?k ?argmax_gain; ?i \\<le> ?k\\<rbrakk> \\<Longrightarrow> Cardinality_Constraint.feasible ?V ?k (Greedy_Setup.greedy_set ?V ?argmax_gain ?i)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Approx.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Approx.Greedy_Setup.greedy_sequence_bound",
+      "theorem": "greedy_sequence_bound",
+      "theory": "Greedy_Submodular_Approx",
+      "locale": "Greedy_Setup",
+      "category": "classical-approximation",
+      "keywords": [
+        "finite-step factor",
+        "Nemhauser–Wolsey–Fisher",
+        "approximation"
+      ],
+      "assumptions": [
+        "0 < k."
+      ],
+      "conclusion": "After k steps, f(Gₖ) ≥ (1 − (1 − 1/real k)^k) · OPT_k.",
+      "typical_use": "Use the budget-dependent factor for a given k.",
+      "formal_proposition": "\\<lbrakk>Greedy_Setup ?V ?f ?k ?argmax_gain; 0 < ?k\\<rbrakk> \\<Longrightarrow> (1 - (1 - 1 / real ?k) ^ ?k) * Cardinality_Constraint.OPT_k ?V ?f ?k \\<le> ?f (Greedy_Setup.greedy_set ?V ?argmax_gain ?k)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Approx.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Approx.Greedy_Setup.greedy_approximation",
+      "theorem": "greedy_approximation",
+      "theory": "Greedy_Submodular_Approx",
+      "locale": "Greedy_Setup",
+      "category": "classical-approximation",
+      "keywords": [
+        "one minus one over e",
+        "deterministic greedy",
+        "approximation"
+      ],
+      "assumptions": [
+        "0 < k."
+      ],
+      "conclusion": "After k steps, f(Gₖ) ≥ (1 − 1/exp(1)) · OPT_k.",
+      "typical_use": "Apply the uniform classical guarantee.",
+      "formal_proposition": "\\<lbrakk>Greedy_Setup ?V ?f ?k ?argmax_gain; 0 < ?k\\<rbrakk> \\<Longrightarrow> (1 - 1 / exp 1) * Cardinality_Constraint.OPT_k ?V ?f ?k \\<le> ?f (Greedy_Setup.greedy_set ?V ?argmax_gain ?k)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Approx.html"
+    },
+    {
+      "qualified_name": "Greedy_Submodular_Approx.Greedy_Step_Oracle.greedy_step_oracle_approximation",
+      "theorem": "greedy_step_oracle_approximation",
+      "theory": "Greedy_Submodular_Approx",
+      "locale": "Greedy_Step_Oracle",
+      "category": "step-specification",
+      "keywords": [
+        "selection oracle",
+        "maximum marginal gain",
+        "one minus one over e"
+      ],
+      "assumptions": [
+        "0 < k."
+      ],
+      "conclusion": "The greedy set built with select after k steps has value at least (1 − 1/exp(1)) · OPT_k.",
+      "typical_use": "Transfer the guarantee to a selection procedure satisfying the interface.",
+      "formal_proposition": "\\<lbrakk>Greedy_Step_Oracle ?V ?f ?k ?select; 0 < ?k\\<rbrakk> \\<Longrightarrow> (1 - 1 / exp 1) * Cardinality_Constraint.OPT_k ?V ?f ?k \\<le> ?f (Greedy_Setup.greedy_set ?V ?select ?k)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Greedy_Submodular_Approx.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Oracle.Submodular_Func.lazy_argmax_gain_max",
+      "theorem": "lazy_argmax_gain_max",
+      "theory": "Lazy_Greedy_Oracle",
+      "locale": "Submodular_Func",
+      "category": "lazy-selection",
+      "keywords": [
+        "cached upper bounds",
+        "argmax",
+        "lazy oracle"
+      ],
+      "assumptions": [
+        "A is finite and nonempty, and ub bounds every gain(S,y) for y ∈ A."
+      ],
+      "conclusion": "For all y ∈ A, gain(S,y) ≤ gain(S,lazy_argmax_gain(S,A,ub)).",
+      "typical_use": "Certify maximal true gain from a valid cache.",
+      "formal_proposition": "\\<lbrakk>Submodular_Func ?V ?f; finite ?A; ?A \\<noteq> {}; Submodular_Func.ub_valid ?f ?S ?A ?ub\\<rbrakk> \\<Longrightarrow> \\<forall>y\\<in>?A. Submodular_Func.gain ?f ?S y \\<le> Submodular_Func.gain ?f ?S (Submodular_Func.lazy_argmax_gain ?f ?S ?A ?ub)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Oracle.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Stateful.Cardinality_Constraint.lazy_state_ub_valid",
+      "theorem": "lazy_state_ub_valid",
+      "theory": "Lazy_Greedy_Stateful",
+      "locale": "Cardinality_Constraint",
+      "category": "lazy-selection",
+      "keywords": [
+        "cache invariant",
+        "lazy state",
+        "upper bounds"
+      ],
+      "assumptions": [],
+      "conclusion": "The cache at state i bounds each marginal gain in the current remainder with respect to the selected set.",
+      "typical_use": "Discharge the cache premise for a step of the verified run.",
+      "formal_proposition": "Cardinality_Constraint ?V ?f ?k \\<Longrightarrow> Submodular_Func.ub_valid ?f (Sg (Cardinality_Constraint.lazy_state ?V ?f ?i)) (Cardinality_Constraint.remaining ?V (Cardinality_Constraint.lazy_state ?V ?f ?i)) (ubg (Cardinality_Constraint.lazy_state ?V ?f ?i))",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Stateful.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Stateful_StepSpec.Cardinality_Constraint.lazy_choice_in_V_minus_S",
+      "theorem": "lazy_choice_in_V_minus_S",
+      "theory": "Lazy_Greedy_Stateful_StepSpec",
+      "locale": "Cardinality_Constraint",
+      "category": "lazy-selection",
+      "keywords": [
+        "lazy choice",
+        "candidate membership",
+        "freshness"
+      ],
+      "assumptions": [
+        "V − Lᵢ is nonempty."
+      ],
+      "conclusion": "lazy_choice(i) ∈ V − Lᵢ.",
+      "typical_use": "Show the next choice is a new ground-set element.",
+      "formal_proposition": "\\<lbrakk>Cardinality_Constraint ?V ?f ?k; ?V - Cardinality_Constraint.lazy_set ?V ?f ?i \\<noteq> {}\\<rbrakk> \\<Longrightarrow> Cardinality_Constraint.lazy_choice ?V ?f ?i \\<in> ?V - Cardinality_Constraint.lazy_set ?V ?f ?i",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Stateful_StepSpec.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Stateful_StepSpec.Cardinality_Constraint.lazy_choice_argmax_V_minus_S",
+      "theorem": "lazy_choice_argmax_V_minus_S",
+      "theory": "Lazy_Greedy_Stateful_StepSpec",
+      "locale": "Cardinality_Constraint",
+      "category": "lazy-selection",
+      "keywords": [
+        "stateful lazy greedy",
+        "marginal gain",
+        "step specification"
+      ],
+      "assumptions": [
+        "V − Lᵢ is nonempty."
+      ],
+      "conclusion": "For all y ∈ V − Lᵢ, gain(Lᵢ,y) ≤ gain(Lᵢ,lazy_choice(i)).",
+      "typical_use": "Use the concrete lazy choice in an approximation argument.",
+      "formal_proposition": "\\<lbrakk>Cardinality_Constraint ?V ?f ?k; ?V - Cardinality_Constraint.lazy_set ?V ?f ?i \\<noteq> {}\\<rbrakk> \\<Longrightarrow> \\<forall>y\\<in>?V - Cardinality_Constraint.lazy_set ?V ?f ?i. Submodular_Func.gain ?f (Cardinality_Constraint.lazy_set ?V ?f ?i) y \\<le> Submodular_Func.gain ?f (Cardinality_Constraint.lazy_set ?V ?f ?i) (Cardinality_Constraint.lazy_choice ?V ?f ?i)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Stateful_StepSpec.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Stateful_StepSpec.Cardinality_Constraint.lazy_set_Suc_insert_V_minus_S",
+      "theorem": "lazy_set_Suc_insert_V_minus_S",
+      "theory": "Lazy_Greedy_Stateful_StepSpec",
+      "locale": "Cardinality_Constraint",
+      "category": "lazy-selection",
+      "keywords": [
+        "state transition",
+        "selected set",
+        "insertion"
+      ],
+      "assumptions": [
+        "V − Lᵢ is nonempty."
+      ],
+      "conclusion": "Lᵢ₊₁ = insert(lazy_choice(i),Lᵢ).",
+      "typical_use": "Relate the selected element to the next selected set.",
+      "formal_proposition": "\\<lbrakk>Cardinality_Constraint ?V ?f ?k; ?V - Cardinality_Constraint.lazy_set ?V ?f ?i \\<noteq> {}\\<rbrakk> \\<Longrightarrow> Cardinality_Constraint.lazy_set ?V ?f (Suc ?i) = insert (Cardinality_Constraint.lazy_choice ?V ?f ?i) (Cardinality_Constraint.lazy_set ?V ?f ?i)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Stateful_StepSpec.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Stateful_Approx.Cardinality_Constraint.lazy_set_feasible",
+      "theorem": "lazy_set_feasible",
+      "theory": "Lazy_Greedy_Stateful_Approx",
+      "locale": "Cardinality_Constraint",
+      "category": "lazy-approximation",
+      "keywords": [
+        "lazy greedy",
+        "cardinality bound",
+        "feasibility"
+      ],
+      "assumptions": [
+        "i ≤ k."
+      ],
+      "conclusion": "Lᵢ ⊆ V and card Lᵢ ≤ k.",
+      "typical_use": "Show that the lazy run respects the budget.",
+      "formal_proposition": "\\<lbrakk>Cardinality_Constraint ?V ?f ?k; ?i \\<le> ?k\\<rbrakk> \\<Longrightarrow> Cardinality_Constraint.feasible ?V ?k (Cardinality_Constraint.lazy_set ?V ?f ?i)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Stateful_Approx.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Stateful_Approx.Cardinality_Constraint.gapL_geometric",
+      "theorem": "gapL_geometric",
+      "theory": "Lazy_Greedy_Stateful_Approx",
+      "locale": "Cardinality_Constraint",
+      "category": "lazy-approximation",
+      "keywords": [
+        "geometric decay",
+        "finite-step factor",
+        "lazy greedy"
+      ],
+      "assumptions": [
+        "0 < k and i ≤ k."
+      ],
+      "conclusion": "OPT_k − f(Lᵢ) ≤ (1 − 1/real k)^i · OPT_k.",
+      "typical_use": "Derive the finite-step value bound for the lazy run at i = k.",
+      "formal_proposition": "\\<lbrakk>Cardinality_Constraint ?V ?f ?k; 0 < ?k; ?i \\<le> ?k\\<rbrakk> \\<Longrightarrow> Cardinality_Constraint.gapL ?V ?f ?k ?i \\<le> (1 - 1 / real ?k) ^ ?i * Cardinality_Constraint.OPT_k ?V ?f ?k",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Stateful_Approx.html"
+    },
+    {
+      "qualified_name": "Lazy_Greedy_Stateful_Approx.Cardinality_Constraint.lazy_stateful_approximation",
+      "theorem": "lazy_stateful_approximation",
+      "theory": "Lazy_Greedy_Stateful_Approx",
+      "locale": "Cardinality_Constraint",
+      "category": "lazy-approximation",
+      "keywords": [
+        "stateful lazy greedy",
+        "one minus one over e",
+        "approximation"
+      ],
+      "assumptions": [
+        "0 < k."
+      ],
+      "conclusion": "After k steps, f(Lₖ) ≥ (1 − 1/exp(1)) · OPT_k.",
+      "typical_use": "Apply the uniform lazy guarantee directly to the stateful run.",
+      "formal_proposition": "\\<lbrakk>Cardinality_Constraint ?V ?f ?k; 0 < ?k\\<rbrakk> \\<Longrightarrow> (1 - 1 / exp 1) * Cardinality_Constraint.OPT_k ?V ?f ?k \\<le> ?f (Cardinality_Constraint.lazy_set ?V ?f ?k)",
+      "source_url": "https://isa-afp.org/thys/Submodular_Greedy/Lazy_Greedy_Stateful_Approx.html"
+    }
+  ]
+}
